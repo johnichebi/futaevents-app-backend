@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.v1 import auth, bookmarks, events, rsvps
+from app.api.v1 import auth, bookmarks, events, me, rsvps
 from app.core.config import settings
 
 app = FastAPI(title="FUTA Events API", version="0.1.0")
@@ -18,6 +18,7 @@ app.include_router(auth.router, prefix="/api/v1/auth", tags=["auth"])
 app.include_router(events.router, prefix="/api/v1/events", tags=["events"])
 app.include_router(rsvps.router, prefix="/api/v1", tags=["rsvps"])
 app.include_router(bookmarks.router, prefix="/api/v1", tags=["bookmarks"])
+app.include_router(me.router, prefix="/api/v1", tags=["events"])
 
 
 @app.get("/health")
